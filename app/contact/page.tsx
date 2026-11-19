@@ -90,7 +90,7 @@ export default function ContactPage() {
                         support@bmyfit.in
                       </a>
                     </p>
-                    <p className="text-gray-500 text-[11px]">SLA: 2–6 business hours</p>
+                    <p className="text-gray-500 text-[11px]">SLA: 2–4 business hours</p>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
@@ -163,7 +163,7 @@ export default function ContactPage() {
                     <li>Refresh your plan page at <Link href="/plan" className="text-emerald-700 font-bold underline">https://bmyfit.in/plan</Link>.</li>
                     <li>
                       If your plan remains locked, send your <strong>Razorpay Payment ID</strong> (starts with <code className="bg-gray-100 px-1 py-0.5 rounded font-mono text-[11px]">pay_...</code>) or your bank&rsquo;s 12-digit <strong>UPI UTR Number</strong> to{" "}
-                      <a href="mailto:support@bmyfit.in" className="text-emerald-700 font-bold hover:underline">support@bmyfit.in</a> or message us on WhatsApp. We will manually unlock your plan within 30 minutes.
+                      <a href="mailto:support@bmyfit.in" className="text-emerald-700 font-bold hover:underline">support@bmyfit.in</a> or message us on WhatsApp. We will manually verify and unlock your plan within 2 to 4 business hours.
                     </li>
                   </ol>
                 </div>

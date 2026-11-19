@@ -54,7 +54,7 @@ export default function ShippingPolicyPage() {
                 >
                   {APP_CONFIG.supportEmail}
                 </a>{" "}
-                with your Razorpay payment ID or UPI transaction reference, and our customer support team will manually verify and activate your plan within 4 to 24 business hours.
+                with your Razorpay payment ID or UPI transaction reference, and our customer support team will manually verify and activate your plan within 2 to 4 business hours.
               </p>
             </div>
           </Card>

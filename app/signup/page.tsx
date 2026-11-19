@@ -48,18 +48,18 @@ export default function SignupPage() {
             </h1>
 
             <p className="text-xs text-gray-300 leading-relaxed">
-              Join thousands getting tailored South Asian nutrition, calibrated calorie targets, and structured resistance training splits.
+              Get tailored South Asian nutrition, calibrated calorie targets, and structured resistance training splits.
             </p>
 
             {/* Metric Highlights */}
             <div className="grid grid-cols-2 gap-2.5 pt-0.5">
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
-                <p className="text-xl font-black text-[#00e676]">15,000+</p>
-                <p className="text-[10px] text-gray-400">Plans Delivered</p>
+                <p className="text-xl font-black text-[#00e676]">100%</p>
+                <p className="text-[10px] text-gray-400">Personalized</p>
               </div>
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
                 <p className="text-xl font-black text-white">₹99</p>
-                <p className="text-[10px] text-gray-400">Customized Plan</p>
+                <p className="text-[10px] text-gray-400">One-Time Plan</p>
               </div>
             </div>
 

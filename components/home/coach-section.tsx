@@ -14,15 +14,15 @@ export function CoachSection() {
         
         <div className="relative z-10 flex flex-row items-center gap-2.5 sm:gap-3.5 md:gap-6">
           
-          {/* Left Column: Coach Portrait */}
-          <div className="w-[30%] min-[390px]:w-[32%] sm:w-40 md:w-52 lg:w-56 shrink-0">
-            <div className="relative w-full aspect-[4/4.8] rounded-xl md:rounded-2xl overflow-hidden border border-gray-700 bg-black shadow-xl">
+          {/* Left Column: Coach Portrait (Half-size photo showing head, shoulders, chest & crossed hands) */}
+          <div className="w-[33%] min-[390px]:w-[35%] sm:w-44 md:w-56 lg:w-60 shrink-0">
+            <div className="relative w-full aspect-[3/4.4] rounded-xl md:rounded-2xl overflow-hidden border border-gray-700 bg-black shadow-xl">
               <Image
                 src="/images/coach-naveen-v4.jpg"
                 alt="Coach Naveen · Blaze Gym Owner & Head Coach"
                 fill
-                sizes="(max-width: 768px) 35vw, 240px"
-                className="object-cover object-top select-none"
+                sizes="(max-width: 768px) 38vw, 240px"
+                className="object-cover object-[center_10%] select-none"
                 priority
               />
             </div>
@@ -129,12 +129,12 @@ export function CoachSection() {
             </button>
 
             <div className="flex items-center gap-3.5 mb-4">
-              <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-gray-300 shadow-sm shrink-0 bg-gray-900">
+              <div className="relative w-16 h-22 sm:w-20 sm:h-28 rounded-2xl overflow-hidden border border-gray-300 shadow-sm shrink-0 bg-gray-900 aspect-[3/4.4]">
                 <Image
                   src="/images/coach-naveen-v4.jpg"
                   alt="Coach Naveen"
                   fill
-                  className="object-cover object-top"
+                  className="object-cover object-[center_10%]"
                 />
               </div>
               <div>
@@ -144,18 +144,18 @@ export function CoachSection() {
                 <p className="text-xs text-gray-700 font-bold">
                   Founder of Blaze Gym · Certified Fitness Coach &amp; Sports Nutritionist
                 </p>
-                <p className="text-[10px] text-gray-400">Owner of Multi-Branch Fitness Facilities across India</p>
+                <p className="text-[10px] text-gray-400">Head Coach at Blaze Gym Fitness Facilities</p>
               </div>
             </div>
 
             <p className="text-xs text-gray-600 leading-relaxed mb-4">
-              Over a decade of elite physical conditioning and sports nutrition experience. Coach Naveen owns and operates Blaze Gym along with several leading fitness centers, specializing in drug-free muscle building, visceral fat reduction, and tailored Indian diet formulations (Vegetarian, Eggetarian, Non-Veg).
+              Certified Fitness Coach &amp; Sports Nutritionist, and founder of Blaze Gym. Coach Naveen specializes in natural muscle building, healthy body recomposition, and tailored Indian diet formulations (Vegetarian, Eggetarian, Non-Veg).
             </p>
 
             <div className="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 space-y-1.5 text-xs text-gray-800 mb-5">
               <div className="font-bold flex items-center gap-1.5 text-gray-900">
                 <span className="text-[#00c853]">✓</span>
-                <span>Owner of Blaze Gym &amp; Multiple Fitness Facilities</span>
+                <span>Owner &amp; Head Coach at Blaze Gym</span>
               </div>
               <div className="font-bold flex items-center gap-1.5 text-gray-900">
                 <span className="text-[#00c853]">✓</span>
@@ -163,7 +163,7 @@ export function CoachSection() {
               </div>
               <div className="font-medium flex items-center gap-1.5 text-gray-700">
                 <span className="text-[#00c853]">✓</span>
-                <span>15,000+ Verified South Asian Body Transformations</span>
+                <span>Evidence-Based Indian Nutrition &amp; Structured Workout Splits</span>
               </div>
               <div className="font-medium flex items-center gap-1.5 text-gray-700">
                 <span className="text-[#00c853]">✓</span>

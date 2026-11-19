@@ -1299,14 +1299,14 @@ export function CheckoutClient({ id, assessmentId: propAssessmentId }: CheckoutC
               </div>
             </div>
 
-            {/* Coach Naveen Guarantee Card (Desktop Only) */}
+            {/* Coach Naveen Commitment Card (Desktop Only) */}
             <div className="hidden md:flex bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4 items-center gap-3 text-left">
-              <div className="relative w-11 h-11 rounded-full overflow-hidden border border-gray-300 shrink-0">
-                <Image src="/images/coach-naveen-v4.jpg" alt="Coach Naveen" fill className="object-cover object-top" />
+              <div className="relative w-12 h-16 rounded-xl overflow-hidden border border-gray-300 shrink-0 aspect-[3/4.4]">
+                <Image src="/images/coach-naveen-v4.jpg" alt="Coach Naveen" fill className="object-cover object-[center_10%]" />
               </div>
               <div className="text-left text-xs">
-                <p className="font-bold text-gray-900">Coach Naveen’s Guarantee</p>
-                <p className="text-[11px] text-gray-600 mt-0.5">100% money-back guarantee if you follow the routine and don&apos;t see results. WhatsApp support included with every plan.</p>
+                <p className="font-bold text-gray-900">Coach Naveen’s Commitment</p>
+                <p className="text-[11px] text-gray-600 mt-0.5">Every plan is personally calibrated for your body, diet preferences, and fitness goals with direct WhatsApp coach support.</p>
               </div>
             </div>
           </div>

@@ -653,7 +653,7 @@ export default function GoalPage() {
                 </div>
                 <div>
                   <h4 className="text-xs font-black text-gray-950">Coach Naveen’s Advice</h4>
-                  <p className="text-[11px] text-gray-500">7+ Years Coaching Indian Adults</p>
+                  <p className="text-[11px] text-gray-500">Head Coach &amp; Founder, Blaze Gym</p>
                 </div>
               </div>
               <p className="text-xs text-gray-600 leading-relaxed italic">

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Coach Naveen & BMYFIT | Evidence-Based Indian Fitness",
     description:
-      "7+ years experience helping 1,000+ Indian adults transform their bodies sustainably through evidence-based nutrition and practical training.",
+      "Evidence-based fitness guidance and customized nutrition plans calibrated for Indian bodies by Coach Naveen.",
     url: "https://bmyfit.in/about",
     images: [
       {
@@ -116,13 +116,12 @@ export default function AboutPage() {
           <Card className="overflow-hidden border border-emerald-500/20 bg-gradient-to-br from-white via-surface-50 to-emerald-950/5 dark:from-surface-900 dark:via-surface-950 dark:to-emerald-950/20 p-8 sm:p-10 shadow-lg space-y-6">
             <div className="flex flex-col md:flex-row gap-6 items-center">
               <div className="relative shrink-0">
-                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden ring-4 ring-emerald-500/30 shadow-xl bg-surface-900">
+                <div className="w-36 sm:w-44 aspect-[3/4.4] rounded-2xl overflow-hidden ring-4 ring-emerald-500/30 shadow-xl bg-surface-900 relative">
                   <Image
                     src="/images/coach-naveen-v4.jpg"
                     alt="Coach Naveen - Blaze Gym Owner & Head Coach"
-                    width={144}
-                    height={144}
-                    className="w-full h-full object-cover object-top"
+                    fill
+                    className="w-full h-full object-cover object-[center_10%]"
                   />
                 </div>
                 <div className="absolute -bottom-2 -right-2 bg-emerald-500 text-white rounded-full p-1.5 shadow-lg">
@@ -148,20 +147,20 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-surface-200 dark:border-surface-800">
               <div className="rounded-xl bg-surface-100/70 dark:bg-surface-900/60 p-3 text-center">
-                <p className="text-lg font-black text-emerald-600 dark:text-emerald-400">10+ Yrs</p>
-                <p className="text-[11px] text-ink-muted dark:text-surface-400">Coaching Experience</p>
-              </div>
-              <div className="rounded-xl bg-surface-100/70 dark:bg-surface-900/60 p-3 text-center">
                 <p className="text-lg font-black text-emerald-600 dark:text-emerald-400">Blaze Gym</p>
-                <p className="text-[11px] text-ink-muted dark:text-surface-400">Multi-Gym Owner</p>
+                <p className="text-[11px] text-ink-muted dark:text-surface-400">Head Coach &amp; Founder</p>
               </div>
               <div className="rounded-xl bg-surface-100/70 dark:bg-surface-900/60 p-3 text-center">
-                <p className="text-lg font-black text-emerald-600 dark:text-emerald-400">15,000+</p>
-                <p className="text-[11px] text-ink-muted dark:text-surface-400">Transformed Lives</p>
+                <p className="text-lg font-black text-emerald-600 dark:text-emerald-400">Certified</p>
+                <p className="text-[11px] text-ink-muted dark:text-surface-400">Sports Nutritionist</p>
               </div>
               <div className="rounded-xl bg-surface-100/70 dark:bg-surface-900/60 p-3 text-center">
-                <p className="text-lg font-black text-emerald-600 dark:text-emerald-400">ISSA / ACSM</p>
-                <p className="text-[11px] text-ink-muted dark:text-surface-400">Certified Nutrition</p>
+                <p className="text-lg font-black text-emerald-600 dark:text-emerald-400">Custom Diet</p>
+                <p className="text-[11px] text-ink-muted dark:text-surface-400">Vegetarian &amp; Non-Veg</p>
+              </div>
+              <div className="rounded-xl bg-surface-100/70 dark:bg-surface-900/60 p-3 text-center">
+                <p className="text-lg font-black text-emerald-600 dark:text-emerald-400">Tailored Splits</p>
+                <p className="text-[11px] text-ink-muted dark:text-surface-400">Gym, Home &amp; Bodyweight</p>
               </div>
             </div>
           </Card>

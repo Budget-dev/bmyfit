@@ -141,8 +141,8 @@ export function DesktopHomeView() {
       a: "No! During intake, you can select whether you train at a gym, at home with dumbbells, or with bodyweight only. Coach Naveen customizes your workout split according to your available equipment.",
     },
     {
-      q: "Can I get a refund if I'm not satisfied?",
-      a: "Yes. BMYFIT offers a 100% money-back guarantee. If you follow the prescribed routine and don't see results, we refund your ₹99 without questions asked.",
+      q: "What if I face an issue accessing my plan?",
+      a: "Your digital plan is generated instantly upon payment. If you experience any technical or network delay, our support desk will verify your transaction reference and unlock your plan within 2 to 4 business hours.",
     },
   ];
 
@@ -262,40 +262,40 @@ export function DesktopHomeView() {
             <div className="space-y-1.5 flex flex-col items-center">
               <div className="flex items-center gap-2 text-3xl sm:text-4xl font-black text-[#00e676]">
                 <FontAwesomeIcon icon={faDumbbell} className="w-6 h-6 text-[#00e676]" />
-                <span>3+</span>
+                <span>₹99</span>
               </div>
-              <div className="text-xs font-black uppercase tracking-wider text-white">CERTIFIED TRAINERS</div>
-              <p className="text-xs text-emerald-200/70">Expert fitness &amp; sports nutrition</p>
+              <div className="text-xs font-black uppercase tracking-wider text-white">ONE-TIME ACCESS</div>
+              <p className="text-xs text-emerald-200/70">Complete personalized fitness plan</p>
             </div>
 
             {/* Stat 2 */}
             <div className="space-y-1.5 flex flex-col items-center">
               <div className="flex items-center gap-2 text-3xl sm:text-4xl font-black text-[#00e676]">
-                <FontAwesomeIcon icon={faAward} className="w-6 h-6 text-[#00e676]" />
-                <span>7+</span>
+                <FontAwesomeIcon icon={faUtensils} className="w-6 h-6 text-[#00e676]" />
+                <span>100%</span>
               </div>
-              <div className="text-xs font-black uppercase tracking-wider text-white">YEARS OF EXPERIENCE</div>
-              <p className="text-xs text-emerald-200/70">Transforming 1000+ Indian adults</p>
+              <div className="text-xs font-black uppercase tracking-wider text-white">INDIAN NUTRITION</div>
+              <p className="text-xs text-emerald-200/70">Calibrated for Veg, Egg &amp; Non-Veg</p>
             </div>
 
             {/* Stat 3 */}
             <div className="space-y-1.5 flex flex-col items-center">
               <div className="flex items-center gap-2 text-3xl sm:text-4xl font-black text-[#00e676]">
-                <FontAwesomeIcon icon={faUserCheck} className="w-6 h-6 text-[#00e676]" />
-                <span>1000+</span>
+                <FontAwesomeIcon icon={faAward} className="w-6 h-6 text-[#00e676]" />
+                <span>CUSTOM</span>
               </div>
-              <div className="text-xs font-black uppercase tracking-wider text-white">CLIENTS TRANSFORMED</div>
-              <p className="text-xs text-emerald-200/70">Real people. Real results.</p>
+              <div className="text-xs font-black uppercase tracking-wider text-white">WORKOUT SPLITS</div>
+              <p className="text-xs text-emerald-200/70">Gym, home dumbbells &amp; bodyweight</p>
             </div>
 
             {/* Stat 4 */}
             <div className="space-y-1.5 flex flex-col items-center">
               <div className="flex items-center gap-2 text-3xl sm:text-4xl font-black text-[#00e676]">
-                <FontAwesomeIcon icon={faChartLine} className="w-6 h-6 text-[#00e676]" />
-                <span>95%</span>
+                <FontAwesomeIcon icon={faUserCheck} className="w-6 h-6 text-[#00e676]" />
+                <span>DIRECT</span>
               </div>
-              <div className="text-xs font-black uppercase tracking-wider text-white">GOAL SUCCESS RATE</div>
-              <p className="text-xs text-emerald-200/70">Clients reach their target weight</p>
+              <div className="text-xs font-black uppercase tracking-wider text-white">COACH GUIDANCE</div>
+              <p className="text-xs text-emerald-200/70">WhatsApp &amp; in-app support included</p>
             </div>
           </div>
         </div>
@@ -313,7 +313,7 @@ export function DesktopHomeView() {
                     <FontAwesomeIcon icon={faCalculator} className="w-3 h-3 text-[#00e676]" />
                     <span>CLINICAL ANTHROPOMETRY</span>
                   </Badge>
-                  <span className="text-xs font-bold text-emerald-300/80">WHO &amp; US Navy Formula</span>
+                  <span className="text-xs font-bold text-emerald-300/80">Clinically Calibrated Analysis</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
@@ -473,7 +473,7 @@ export function DesktopHomeView() {
                 </h2>
 
                 <p className="text-sm text-emerald-100/90 font-normal leading-relaxed">
-                  Owner of Blaze Gym &amp; multiple fitness hubs. Certified Fitness Coach &amp; Sports Nutritionist with 7+ years of clinical transformation experience tailored for Indian adults.
+                  Owner of Blaze Gym. Certified Fitness Coach &amp; Sports Nutritionist providing science-backed training and personalized nutrition tailored for Indian bodies.
                 </p>
 
                 {/* Bullets */}
@@ -494,7 +494,7 @@ export function DesktopHomeView() {
                     <div className="w-7 h-7 rounded-lg bg-[#00e676]/20 text-[#00e676] flex items-center justify-center text-xs">
                       <FontAwesomeIcon icon={faAward} className="w-3.5 h-3.5 text-[#00e676]" />
                     </div>
-                    <span>7+ Years Experience · 1000+ Transformations</span>
+                    <span>Evidence-Based Indian Diet &amp; Calibrated Macros</span>
                   </div>
                   <div className="flex items-center gap-3 text-xs font-bold text-white">
                     <div className="w-7 h-7 rounded-lg bg-[#00e676]/20 text-[#00e676] flex items-center justify-center text-xs">
@@ -651,22 +651,22 @@ export function DesktopHomeView() {
       <section className="py-16 sm:py-24 bg-gradient-to-b from-[#090d12] via-[#0d1117] to-[#161b22] text-white border-b border-gray-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Big Photo (5 cols) */}
+            {/* Left Big Photo (5 cols) - Half size photo showing head, shoulders, chest & crossed hands */}
             <div className="lg:col-span-5 relative">
-              <div className="relative w-full aspect-[4/4.5] rounded-3xl overflow-hidden shadow-2xl border border-gray-700/80 bg-gray-900">
+              <div className="relative w-full aspect-[3/4.4] rounded-3xl overflow-hidden shadow-2xl border border-gray-700/80 bg-gray-900">
                 <Image
                   src="/images/coach-portrait-v4.jpg"
                   alt="Coach Naveen"
                   fill
-                  className="object-cover object-top"
+                  className="object-cover object-[center_10%]"
                   sizes="(max-width: 1024px) 100vw, 500px"
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-6 left-6 text-white text-left">
-                  <div className="text-3xl font-black text-[#00e676]">7+ YEARS</div>
+                  <div className="text-3xl font-black text-[#00e676]">BMYFIT</div>
                   <div className="text-xs font-bold uppercase tracking-wider text-gray-200">
-                    TRANSFORMING 1000+ INDIAN CLIENTS
+                    EVIDENCE-BASED INDIAN FITNESS
                   </div>
                 </div>
               </div>
@@ -683,7 +683,7 @@ export function DesktopHomeView() {
                   COACH <span className="text-[#00e676]">NAVEEN</span>
                 </h2>
                 <p className="text-base text-gray-300 font-normal leading-relaxed pt-1">
-                  I&apos;m Naveen, a Certified Fitness Coach &amp; Sports Nutritionist with 7+ years of experience helping Indian adults transform their bodies. My approach is simple — evidence-based science, progressive consistency, and dietary habits that fit your actual daily life.
+                  I&apos;m Naveen, a Certified Fitness Coach, Sports Nutritionist, and founder of Blaze Gym. My mission with BMYFIT is making elite, evidence-based fitness and Indian nutrition accessible to everyone for just ₹99.
                 </p>
               </div>
 
@@ -714,8 +714,8 @@ export function DesktopHomeView() {
                     <FontAwesomeIcon icon={faUserCheck} className="w-5 h-5 text-[#00e676]" />
                   </div>
                   <div>
-                    <span className="text-sm font-bold text-white block">1000+ Clients Guided</span>
-                    <span className="text-xs text-gray-400">Blaze Gym Founder</span>
+                    <span className="text-sm font-bold text-white block">Blaze Gym Founder</span>
+                    <span className="text-xs text-gray-400">Head Coach &amp; Fitness Trainer</span>
                   </div>
                 </div>
 
@@ -1025,7 +1025,7 @@ export function DesktopHomeView() {
                 <span className="w-5 h-5 rounded-full bg-[#00e676] text-gray-950 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
                   <FontAwesomeIcon icon={faCheck} className="w-3 h-3" />
                 </span>
-                <span>100% Money-Back Guarantee if no results</span>
+                <span>Dedicated 1-on-1 Coach WhatsApp Helpline</span>
               </div>
             </div>
 

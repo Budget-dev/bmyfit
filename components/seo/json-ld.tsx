@@ -73,7 +73,7 @@ export function SiteStructuredData() {
         position: 3,
         name: "Meet Coach Naveen",
         description:
-          "7+ years experienced certified fitness coach, sports nutritionist, and Blaze Gym owner.",
+          "Certified fitness coach, sports nutritionist, and Blaze Gym owner.",
         url: `${siteUrl}/about`,
       },
       {
@@ -147,7 +147,7 @@ export function SiteStructuredData() {
       jobTitle: "Head Coach & Sports Nutritionist",
       image: `${siteUrl}/images/coach-naveen-v4.jpg`,
       description:
-        "Certified Fitness Coach & Sports Nutritionist with 7+ years of experience helping 1,000+ Indian adults transform their bodies through evidence-based nutrition.",
+        "Certified Fitness Coach & Sports Nutritionist and Blaze Gym founder helping Indian adults reach their fitness goals through evidence-based nutrition.",
       sameAs: [
         "https://instagram.com/bmyfit",
         "https://youtube.com/@bmyfit",
@@ -300,10 +300,10 @@ export function SiteStructuredData() {
       },
       {
         "@type": "Question",
-        name: "Can I get a refund if I'm not satisfied?",
+        name: "What happens after I complete payment?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, we stand behind our coaching with a 7-day money-back guarantee. If you are not satisfied with your personalized roadmap, reach out to support@bmyfit.in.",
+          text: "Your calibrated workout and Indian meal plan is generated instantly on your dashboard, with direct coach support on WhatsApp for any questions or meal substitutions.",
         },
       },
     ],
