@@ -36,6 +36,8 @@ import {
   faChevronRight,
   faChevronDown,
   faClock,
+  faTriangleExclamation,
+  faRotateRight,
 } from "@fortawesome/free-solid-svg-icons";
 import { faWhatsapp, faGoogle } from "@fortawesome/free-brands-svg-icons";
 
@@ -54,6 +56,8 @@ export {
   faUtensils,
   faCalculator,
   faArrowsRotate,
+  faRotateRight,
+  faTriangleExclamation,
   faArrowRight,
   faLock,
   faPhone,

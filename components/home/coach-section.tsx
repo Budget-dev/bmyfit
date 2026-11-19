@@ -16,13 +16,13 @@ export function CoachSection() {
           
           {/* Left Column: Coach Portrait (Half-size photo showing head, shoulders, chest & crossed hands) */}
           <div className="w-[33%] min-[390px]:w-[35%] sm:w-44 md:w-56 lg:w-60 shrink-0">
-            <div className="relative w-full aspect-[3/4.4] rounded-xl md:rounded-2xl overflow-hidden border border-gray-700 bg-black shadow-xl">
+            <div className="relative w-full aspect-[2/3] rounded-xl md:rounded-2xl overflow-hidden border border-gray-700 bg-[#161b22] shadow-xl">
               <Image
                 src="/images/coach-naveen-v4.jpg"
                 alt="Coach Naveen · Blaze Gym Owner & Head Coach"
                 fill
                 sizes="(max-width: 768px) 38vw, 240px"
-                className="object-cover object-[center_10%] select-none"
+                className="object-cover object-top select-none"
                 priority
               />
             </div>
@@ -129,12 +129,12 @@ export function CoachSection() {
             </button>
 
             <div className="flex items-center gap-3.5 mb-4">
-              <div className="relative w-16 h-22 sm:w-20 sm:h-28 rounded-2xl overflow-hidden border border-gray-300 shadow-sm shrink-0 bg-gray-900 aspect-[3/4.4]">
+              <div className="relative w-16 h-24 sm:w-20 sm:h-30 rounded-2xl overflow-hidden border border-gray-300 shadow-sm shrink-0 bg-gray-900 aspect-[2/3]">
                 <Image
                   src="/images/coach-naveen-v4.jpg"
                   alt="Coach Naveen"
                   fill
-                  className="object-cover object-[center_10%]"
+                  className="object-cover object-top"
                 />
               </div>
               <div>

@@ -25,12 +25,25 @@ import {
   faLock,
   faCheck,
   faArrowRight,
+  faTriangleExclamation,
+  faRotateRight,
+  faWhatsapp,
 } from "@/components/ui/font-awesome-icons";
 import { recordFootprint } from "@/lib/telemetry/footprints";
 
 export interface CheckoutClientProps {
   id?: string;
   assessmentId?: string;
+}
+
+export interface PaymentFailureInfo {
+  reason: "cancelled" | "insufficient_balance" | "bank_declined" | "network" | "failed";
+  badge: string;
+  title: string;
+  message: string;
+  motivationalQuote: string;
+  recommendedAction: string;
+  rawError?: string;
 }
 
 const DISEASE_OPTIONS = [
@@ -127,6 +140,10 @@ export function CheckoutClient({ id, assessmentId: propAssessmentId }: CheckoutC
     customerName: string;
     customerEmail: string;
   } | null>(null);
+
+  // Payment Interrupted / Cancelled / Insufficient Balance State
+  const [showPaymentFailedModal, setShowPaymentFailedModal] = useState<boolean>(false);
+  const [paymentFailureInfo, setPaymentFailureInfo] = useState<PaymentFailureInfo | null>(null);
 
   // Post-payment Medical Health Profile & Documents State
   const [hasDisease, setHasDisease] = useState<boolean | null>(null);
@@ -699,14 +716,62 @@ export function CheckoutClient({ id, assessmentId: propAssessmentId }: CheckoutC
         modal: {
           ondismiss: () => {
             setPaymentStatus("idle");
+            const info: PaymentFailureInfo = {
+              reason: "cancelled",
+              badge: "TRANSACTION NOT COMPLETED · DON’T GIVE UP",
+              title: "Payment Interrupted · You're Almost There!",
+              message: "You closed the payment window before finishing. Don’t worry — your calibrated calorie targets, macro breakdown, and workout split are saved and waiting for you.",
+              motivationalQuote: "“Transformation doesn't happen by chance; it happens by choice. Don't let a momentary pause stand between you and the body you want. Take the step today!” — Coach Naveen",
+              recommendedAction: "Tap the button below to instantly retry with UPI (Google Pay, PhonePe, Paytm) or any Debit/Credit card.",
+            };
+            setPaymentFailureInfo(info);
+            setShowPaymentFailedModal(true);
             setErrorMessage("Payment was cancelled. You can retry whenever ready.");
           },
         },
         onPaymentFailed: (failure) => {
           setPaymentStatus("failed");
-          setErrorMessage(
-            failure.error?.description || "Payment failed. Please try a different payment method or card."
-          );
+          const rawDesc = failure.error?.description || "";
+          const rawReason = failure.error?.reason || "";
+          const combined = `${rawDesc} ${rawReason}`.toLowerCase();
+          const isInsufficient = combined.includes("insufficient") || combined.includes("balance") || combined.includes("funds") || combined.includes("limit");
+          const isDeclined = combined.includes("declined") || combined.includes("rejected") || combined.includes("blocked") || combined.includes("bank");
+
+          let info: PaymentFailureInfo;
+          if (isInsufficient) {
+            info = {
+              reason: "insufficient_balance",
+              badge: "BANK ALERT · INSUFFICIENT BALANCE / LIMIT",
+              title: "Payment Stopped by Bank: Insufficient Balance",
+              message: rawDesc || "Your bank indicated insufficient funds or a daily UPI transaction limit on this bank account.",
+              motivationalQuote: "“Fitness is the highest-return investment you can make for your health, energy, and confidence. You're just ₹99 away from unlocking your personalized plan.” — Coach Naveen",
+              recommendedAction: "Switch to another UPI app (PhonePe, GPay, Paytm) or use another bank account / debit card to complete the ₹99 unlock.",
+              rawError: rawDesc,
+            };
+          } else if (isDeclined) {
+            info = {
+              reason: "bank_declined",
+              badge: "BANK ALERT · TRANSACTION DECLINED",
+              title: "Payment Declined by Issuing Bank",
+              message: rawDesc || "Your bank was unable to authorize this transaction. This usually happens with temporary UPI network congestion or OTP delays.",
+              motivationalQuote: "“Every champion faces setbacks. What defines your transformation is showing up and trying again. Let's finish what you started!” — Coach Naveen",
+              recommendedAction: "Retry using a different UPI app (PhonePe, Google Pay, Paytm) or any Debit/Credit card.",
+              rawError: rawDesc,
+            };
+          } else {
+            info = {
+              reason: "failed",
+              badge: "PAYMENT NOT COMPLETED",
+              title: "Payment Could Not Be Processed",
+              message: rawDesc || "The payment gateway encountered a temporary issue processing your transaction.",
+              motivationalQuote: "“Consistency starts with taking the first bold action. Don't let a technical hitch keep you from your transformation!” — Coach Naveen",
+              recommendedAction: "Tap Retry Payment below, or message Coach Naveen directly on WhatsApp for manual activation.",
+              rawError: rawDesc,
+            };
+          }
+          setPaymentFailureInfo(info);
+          setShowPaymentFailedModal(true);
+          setErrorMessage(info.message);
         },
         handler: async (response: VerifyPaymentRequest) => {
           try {
@@ -761,17 +826,35 @@ export function CheckoutClient({ id, assessmentId: propAssessmentId }: CheckoutC
             handlePaymentSuccessPostProcess(response.razorpay_payment_id, response.razorpay_order_id);
           } catch (verifyErr) {
             setPaymentStatus("failed");
-            setErrorMessage(
-              verifyErr instanceof Error ? verifyErr.message : "Payment verification failed."
-            );
+            const verifyMsg = verifyErr instanceof Error ? verifyErr.message : "Payment verification failed.";
+            setErrorMessage(verifyMsg);
+            setPaymentFailureInfo({
+              reason: "failed",
+              badge: "VERIFICATION NOTICE",
+              title: "Payment Verification In Progress",
+              message: verifyMsg,
+              motivationalQuote: "“If your account was debited, your plan is 100% safe! Message Coach Naveen on WhatsApp with your payment ID for instant unlock.” — Coach Naveen",
+              recommendedAction: "Send your Payment ID to Coach Naveen on WhatsApp for immediate manual confirmation.",
+              rawError: verifyMsg,
+            });
+            setShowPaymentFailedModal(true);
           }
         },
       });
     } catch (err) {
       setPaymentStatus("failed");
-      setErrorMessage(
-        err instanceof Error ? err.message : "Payment processing error. Please try again."
-      );
+      const errMsg = err instanceof Error ? err.message : "Payment processing error. Please try again.";
+      setErrorMessage(errMsg);
+      setPaymentFailureInfo({
+        reason: "network",
+        badge: "CHECKOUT INITIALIZATION ISSUE",
+        title: "Could Not Connect to Payment Gateway",
+        message: errMsg,
+        motivationalQuote: "“Great things take effort, but giving up is not an option. Tap retry to reconnect!” — Coach Naveen",
+        recommendedAction: "Check your internet connection and tap Retry Payment below.",
+        rawError: errMsg,
+      });
+      setShowPaymentFailedModal(true);
     }
   };
 
@@ -1231,8 +1314,59 @@ export function CheckoutClient({ id, assessmentId: propAssessmentId }: CheckoutC
             </div>
           </div>
 
+          {/* Prominent Payment Interrupted / Cancelled / Insufficient Balance Banner with Motivational Message & Retry */}
+          {paymentFailureInfo && (
+            <div className="mt-3 p-3 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 text-left space-y-2 animate-in fade-in duration-200 shadow-sm">
+              <div className="flex items-start gap-2">
+                <div className="w-6 h-6 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center shrink-0 mt-0.5">
+                  <FontAwesomeIcon icon={faRotateRight} className="text-xs" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[9px] font-black uppercase tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-200">
+                      {paymentFailureInfo.badge}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowPaymentFailedModal(true)}
+                      className="text-[10px] text-amber-900 font-bold underline hover:text-amber-700 cursor-pointer"
+                    >
+                      View Details
+                    </button>
+                  </div>
+                  <h4 className="text-xs sm:text-sm font-black text-amber-950 mt-1 leading-tight">
+                    {paymentFailureInfo.title}
+                  </h4>
+                  <p className="text-[10px] sm:text-[11px] text-amber-900 leading-snug mt-0.5">
+                    {paymentFailureInfo.message}
+                  </p>
+                </div>
+              </div>
+
+              {/* Coach Quote preview */}
+              <div className="p-2 rounded-xl bg-white/80 border border-amber-200/70 text-[10.5px] italic text-gray-700 flex items-center gap-2">
+                <span className="text-xs shrink-0">💬</span>
+                <span className="line-clamp-2">{paymentFailureInfo.motivationalQuote}</span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-1 border-t border-amber-200">
+                <span className="text-[10px] text-amber-900 font-bold">
+                  {paymentFailureInfo.reason === "insufficient_balance" ? "Try another UPI or card:" : "Ready to unlock?"}
+                </span>
+                <button
+                  type="button"
+                  onClick={handlePay}
+                  className="py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-black text-[11px] flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
+                >
+                  <FontAwesomeIcon icon={faRotateRight} className="text-[10px]" />
+                  <span>⚡ Retry Payment (₹99)</span>
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Error notice if needed */}
-          {errorMessage && (
+          {errorMessage && !paymentFailureInfo && (
             <div className="mt-2 p-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[9.5px] flex items-start gap-1.5">
               <svg className="w-3.5 h-3.5 text-red-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <circle cx="12" cy="12" r="10" strokeWidth="2" />
@@ -1301,8 +1435,8 @@ export function CheckoutClient({ id, assessmentId: propAssessmentId }: CheckoutC
 
             {/* Coach Naveen Commitment Card (Desktop Only) */}
             <div className="hidden md:flex bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4 items-center gap-3 text-left">
-              <div className="relative w-12 h-16 rounded-xl overflow-hidden border border-gray-300 shrink-0 aspect-[3/4.4]">
-                <Image src="/images/coach-naveen-v4.jpg" alt="Coach Naveen" fill className="object-cover object-[center_10%]" />
+              <div className="relative w-12 h-18 rounded-xl overflow-hidden border border-gray-300 shrink-0 aspect-[2/3]">
+                <Image src="/images/coach-naveen-v4.jpg" alt="Coach Naveen" fill className="object-cover object-top" />
               </div>
               <div className="text-left text-xs">
                 <p className="font-bold text-gray-900">Coach Naveen’s Commitment</p>
@@ -1312,21 +1446,50 @@ export function CheckoutClient({ id, assessmentId: propAssessmentId }: CheckoutC
           </div>
         </div>
 
+        {/* Mobile Sticky Payment Interrupted Alert Ribbon */}
+        {paymentFailureInfo && (
+          <div className="md:hidden fixed bottom-[56px] left-0 right-0 z-40 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white px-3.5 py-1.5 shadow-lg flex items-center justify-between gap-2 text-left">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <FontAwesomeIcon icon={faRotateRight} className="text-xs shrink-0" />
+              <span className="text-[10px] font-black truncate">
+                {paymentFailureInfo.reason === "cancelled" ? "Checkout Cancelled · Don’t Give Up!" : paymentFailureInfo.title}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowPaymentFailedModal(true)}
+              className="py-0.5 px-2 rounded-full bg-black/40 hover:bg-black/60 text-white text-[9px] font-black shrink-0 underline"
+            >
+              Why?
+            </button>
+          </div>
+        )}
+
         {/* Mobile Sticky Bottom Pay Bar (Always visible on mobile without scrolling) */}
         <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-2.5 shadow-2xl flex items-center justify-between gap-3">
           <div>
             <div className="flex items-baseline gap-1.5">
               <span className="text-xs text-gray-400 line-through">₹999</span>
               <span className="text-base font-black text-gray-900">₹99</span>
-              <span className="text-[9px] font-bold text-white bg-[#00c853] px-1.5 py-0.5 rounded-full">BEST VALUE</span>
+              {paymentFailureInfo ? (
+                <span className="text-[9px] font-black text-white bg-amber-600 px-1.5 py-0.5 rounded-full">RETRY</span>
+              ) : (
+                <span className="text-[9px] font-bold text-white bg-[#00c853] px-1.5 py-0.5 rounded-full">BEST VALUE</span>
+              )}
             </div>
-            <div className="text-[9px] text-[#00c853] font-bold">✓ Instant Plan Activation</div>
+            <div className="text-[9px] text-[#00c853] font-bold">
+              {paymentFailureInfo ? "⚡ 1-Click Instant Retry" : "✓ Instant Plan Activation"}
+            </div>
           </div>
           <button
             type="button"
             onClick={handlePay}
             disabled={paymentStatus === "creating" || paymentStatus === "verifying"}
-            className="py-2.5 px-5 rounded-full bg-[#073820] hover:bg-[#052b18] active:bg-[#031d10] text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition-all disabled:opacity-75 cursor-pointer"
+            className={`py-2.5 px-5 rounded-full text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition-all disabled:opacity-75 cursor-pointer ${
+              paymentFailureInfo
+                ? "bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-700 hover:to-green-800 shadow-emerald-500/30"
+                : "bg-[#073820] hover:bg-[#052b18] active:bg-[#031d10]"
+            }`}
           >
             {paymentStatus === "creating" || paymentStatus === "verifying" ? (
               <>
@@ -1338,7 +1501,7 @@ export function CheckoutClient({ id, assessmentId: propAssessmentId }: CheckoutC
               </>
             ) : (
               <>
-                <span>Pay ₹99 &amp; Unlock</span>
+                <span>{paymentFailureInfo ? "Retry ₹99 & Unlock" : "Pay ₹99 & Unlock"}</span>
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -1752,46 +1915,182 @@ export function CheckoutClient({ id, assessmentId: propAssessmentId }: CheckoutC
         </div>
       )}
 
-      {/* Payment Successful Popup Modal with Waitlist Routing */}
+      {/* Payment Interrupted / Cancelled / Insufficient Balance Modal with Motivational Message & Retry */}
+      {showPaymentFailedModal && paymentFailureInfo && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-amber-400/60 text-center space-y-4 animate-in zoom-in-95 duration-200 relative overflow-hidden">
+            {/* Ambient top amber glow */}
+            <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-24 bg-amber-400/20 blur-2xl rounded-full pointer-events-none" />
+
+            {/* Pulsing Interrupted Badge */}
+            <div className="relative mx-auto w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
+              <span className="absolute inset-0 rounded-full bg-amber-100 animate-ping opacity-60" />
+              <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-amber-500 to-orange-400 text-white flex items-center justify-center shadow-lg shadow-amber-500/30">
+                {paymentFailureInfo.reason === "insufficient_balance" ? (
+                  <span className="text-2xl sm:text-3xl font-black">💳</span>
+                ) : paymentFailureInfo.reason === "cancelled" ? (
+                  <FontAwesomeIcon icon={faRotateRight} className="text-2xl sm:text-3xl font-black" />
+                ) : (
+                  <FontAwesomeIcon icon={faTriangleExclamation} className="text-2xl sm:text-3xl font-black" />
+                )}
+              </div>
+            </div>
+
+            {/* Header Text */}
+            <div className="space-y-1.5">
+              <span className={`inline-block text-[10px] sm:text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full border ${
+                paymentFailureInfo.reason === "insufficient_balance"
+                  ? "text-red-700 bg-red-50 border-red-200"
+                  : "text-amber-800 bg-amber-50 border-amber-200"
+              }`}>
+                {paymentFailureInfo.badge}
+              </span>
+              <h2 className="text-xl sm:text-2xl font-black text-gray-950 tracking-tight">
+                {paymentFailureInfo.title}
+              </h2>
+              <p className="text-xs sm:text-[13px] text-gray-600 leading-relaxed max-w-xs mx-auto">
+                {paymentFailureInfo.message}
+              </p>
+            </div>
+
+            {/* Coach Naveen Motivational Card */}
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-emerald-950 via-[#0a2318] to-gray-950 text-white text-left relative overflow-hidden border border-emerald-800/50 shadow-md">
+              <div className="flex items-start gap-3">
+                <div className="relative w-11 h-16 rounded-xl overflow-hidden border border-emerald-500/40 shrink-0 aspect-[2/3] bg-black">
+                  <Image
+                    src="/images/coach-naveen-v4.jpg"
+                    alt="Coach Naveen"
+                    fill
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">
+                      Words from Head Coach Naveen
+                    </span>
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-gray-200 italic leading-snug">
+                    {paymentFailureInfo.motivationalQuote}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Recommended Action Box */}
+            <div className="p-3 rounded-xl bg-gray-50 border border-gray-200 text-left text-xs flex items-start gap-2 text-gray-700">
+              <span className="text-sm shrink-0">💡</span>
+              <div className="leading-snug text-[11px]">
+                <strong className="text-gray-900 block font-bold mb-0.5">Recommended Next Step:</strong>
+                {paymentFailureInfo.recommendedAction}
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="space-y-2 pt-1">
+              {/* 1. Retry Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPaymentFailedModal(false);
+                  handlePay();
+                }}
+                className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 via-[#00c853] to-green-600 hover:from-emerald-600 hover:to-green-700 active:scale-[0.99] text-white font-black text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <FontAwesomeIcon icon={faRotateRight} className="text-sm" />
+                <span>Retry Payment &amp; Unlock Plan (₹99)</span>
+              </button>
+
+              {/* 2. WhatsApp Coach Support */}
+              <a
+                href={`https://wa.me/919108284725?text=${encodeURIComponent(
+                  `Hi Coach Naveen, I had an issue during the ₹99 payment on BMYFIT (${paymentFailureInfo.reason}). My assessment ID is ${assessmentId}. Please help me unlock my plan.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/30 text-[#0d7337] font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2"
+              >
+                <FontAwesomeIcon icon={faWhatsapp} className="text-sm text-[#25D366]" />
+                <span>Help via WhatsApp with Coach Naveen</span>
+              </a>
+
+              {/* 3. Review Details / Dismiss */}
+              <button
+                type="button"
+                onClick={() => setShowPaymentFailedModal(false)}
+                className="w-full py-1.5 text-center text-gray-400 hover:text-gray-600 text-[10.5px] cursor-pointer"
+              >
+                Review Assessment Details First
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Payment Successful Popup Modal with Celebratory Welcome & Dashboard Routing */}
       {showPaymentSuccessModal && confirmedPaymentDetails && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-emerald-400/50 text-center space-y-5 animate-in zoom-in-95 duration-200 relative overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-emerald-400/70 text-center space-y-4 animate-in zoom-in-95 duration-200 relative overflow-hidden">
             {/* Ambient celebratory top glow */}
-            <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-24 bg-emerald-400/20 blur-2xl rounded-full pointer-events-none" />
+            <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-52 h-28 bg-emerald-400/25 blur-2xl rounded-full pointer-events-none" />
 
             {/* Pulsing Success Badge */}
             <div className="relative mx-auto w-20 h-20 flex items-center justify-center">
               <span className="absolute inset-0 rounded-full bg-emerald-100 animate-ping opacity-60" />
-              <div className="relative w-20 h-20 rounded-full bg-gradient-to-tr from-emerald-500 to-green-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30">
+              <div className="relative w-20 h-20 rounded-full bg-gradient-to-tr from-emerald-500 to-green-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/35">
                 <FontAwesomeIcon icon={faCheck} className="text-3xl font-black" />
               </div>
             </div>
 
             {/* Header Text */}
             <div className="space-y-1.5">
-              <span className="inline-block text-[11px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-                ✓ PAYMENT VERIFIED · ₹99 RECEIVED
+              <span className="inline-block text-[11px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                🎉 WELCOME TO BMYFIT · ₹99 PAYMENT VERIFIED
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-gray-950 tracking-tight">
-                Payment Successful!
+                Congratulations, {confirmedPaymentDetails.customerName.split(" ")[0]}!
               </h2>
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-xs mx-auto">
-                Your <strong>Custom 8-Week Transformation Plan</strong> is activated and submitted to Head Coach Naveen&apos;s queue.
+                Your <strong>Custom 8-Week Transformation Plan</strong> is officially unlocked!
               </p>
             </div>
 
-            {/* Receipt & Waitlist Details Card */}
-            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200 text-left space-y-2 text-xs">
+            {/* Coach Naveen Motivational Welcome Card */}
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-emerald-950 via-[#072418] to-gray-950 text-white text-left relative overflow-hidden border border-emerald-700/60 shadow-lg">
+              <div className="flex items-start gap-3">
+                <div className="relative w-12 h-18 rounded-xl overflow-hidden border border-emerald-400/50 shrink-0 aspect-[2/3] bg-black">
+                  <Image
+                    src="/images/coach-naveen-v4.jpg"
+                    alt="Coach Naveen"
+                    fill
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-extrabold text-[#00e676] uppercase tracking-wider">
+                      Welcome from Head Coach Naveen
+                    </span>
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-gray-100 italic leading-snug">
+                    “The hardest step is making the commitment to start. Your calibrated calories, macro breakdown, and Indian workout splits are ready. Consistency beats motivation every single day. Let&apos;s make this your year of relentless progress!”
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Receipt Details Card */}
+            <div className="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-left space-y-2 text-xs">
               <div className="flex items-center justify-between pb-2 border-b border-gray-200">
                 <span className="text-gray-500 font-semibold">Amount Paid:</span>
-                <span className="font-black text-sm text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                  ₹99.00 (All-Inclusive)
+                <span className="font-black text-sm text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
+                  ₹99.00 (All-Inclusive · No recurring fees)
                 </span>
               </div>
               <div className="flex items-center justify-between py-1 border-b border-gray-100">
-                <span className="text-gray-500">Waitlist Status:</span>
-                <span className="font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 text-[10.5px]">
-                  ⏳ In Queue · Coach Preparing Plan
+                <span className="text-gray-500">Plan Status:</span>
+                <span className="font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 text-[10.5px]">
+                  ✓ Unlocked · Dashboard Ready
                 </span>
               </div>
               <div className="flex items-center justify-between py-1 border-b border-gray-100">
@@ -1819,9 +2118,9 @@ export function CheckoutClient({ id, assessmentId: propAssessmentId }: CheckoutC
                 onClick={() => {
                   window.location.href = `/plan/${assessmentId}`;
                 }}
-                className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 active:scale-[0.99] text-white font-black text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 via-[#00c853] to-green-600 hover:from-emerald-600 hover:to-green-700 active:scale-[0.99] text-white font-black text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Go to Waitlist / Plan Dashboard</span>
+                <span>🚀 Go to My Plan Dashboard</span>
                 <FontAwesomeIcon icon={faArrowRight} className="text-xs" />
               </button>
 

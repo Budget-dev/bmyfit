@@ -1,7 +1,6 @@
 node_modules
 .next
 out
-.env*
 !.env.example
 coverage
 firebase-debug.log
@@ -10,3 +9,6 @@ firestore-debug.log
 .DS_Store
 screenshots/
 serviceAccount*.json
+.firebase
+.firebaserc
+config.bat
